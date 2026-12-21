@@ -1,0 +1,309 @@
+/* =====================================================================
+   YHMX-inspired design tokens & starter components
+   ---------------------------------------------------------------------
+   原始研究：Yhmx6/YHMX（代码 MIT；原创视觉素材与文档正文 CC BY-NC 4.0）。
+   本文件是对其配色、字体角色、切角、动效曲线的原创复用整理，不包含
+   YHMX 字标、证件、海报、截图等素材，也不代表 YHMX 授权或背书。
+   字体位于 ./fonts/，采用 SIL OFL 1.1，请随附同目录授权文本。
+   用于自己的项目时，请换成自己的品牌、内容和有权使用的图片。
+   ===================================================================== */
+
+@font-face{
+  font-family:"Anybody";
+  src:url("./fonts/anybody.woff2") format("woff2");
+  font-stretch:50% 150%;
+  font-weight:100 900;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Martian Mono";
+  src:url("./fonts/martian-mono.woff2") format("woff2");
+  font-weight:100 800;
+  font-display:swap;
+}
+@font-face{
+  font-family:"FieldSC";
+  src:url("./fonts/field-sc.woff2") format("woff2");
+  font-weight:100 900;
+  font-display:swap;
+}
+
+:root{
+  /* 1 · 基础色。纸不是纯白；黄只做信号。 */
+  --yh-paper:#f5f5f3;
+  --yh-ink:#171819;
+  --yh-white:#ffffff;
+  --yh-yellow:#e9dd3e;        /* paper-yellow mode: softened signal yellow */
+  --yh-yellow-bright:#ffef00; /* reference / high-energy alternate */
+  --yh-muted:#777a7d;
+  --yh-white-rgb:255 255 255;
+  --yh-ink-rgb:23 24 25;
+  --yh-yellow-rgb:233 221 62;
+
+  /* 2 · 三站/三版的专色。用于区分有序的三段内容，不要滥用。 */
+  --yh-band-1:#e9dd3e;
+  --yh-band-2:#7ddeee;
+  --yh-band-3:#ff6947;
+
+  /* 3 · 八张印样的纸/墨/强调组合，可作为 3D、海报、封面的配色。 */
+  --yh-poster-cream:#f3f2e9;   --yh-poster-cream-ink:#14181a;
+  --yh-poster-yellow:#e9dd3e;  --yh-poster-yellow-ink:#111214;
+  --yh-poster-night:#181a1d;   --yh-poster-night-ink:#f3f1e9;
+  --yh-poster-blue:#50798f;    --yh-poster-blue-ink:#eef1e9;
+  --yh-cobalt:#50798f; --yh-cobalt-ink:#eef1e9; --yh-steel-lt:#6694ae; --yh-steel-signal:#79aac3; --yh-lime:#efff40;
+  --yh-deep:#10202b; --yh-mint:#d9eeed; --yh-gold:#ffc337;
+  --yh-red:#ff5337; --yh-orange:#fc4d27;
+  --yh-underprint-cyan:#00b8c4; --yh-underprint-red:#ff4b27;
+
+  /* 4 · 字体。latin 走 Anybody，中文走 FieldSC（Noto Sans SC 子集），
+     代码/编号走 Martian Mono。没有字体时按回退链使用系统字体。 */
+  --yh-font-display:"Anybody","Arial Black",Arial,sans-serif;
+  --yh-font-mono:"Martian Mono",Consolas,"Courier New",monospace;
+  --yh-font-zh:"FieldSC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --yh-font-body:"Anybody","FieldSC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+
+  /* 5 · 版心与节奏。数值来自原站 clamp()，可按项目缩放。 */
+  --yh-edge:clamp(20px,3.6vw,90px);
+  --yh-pad:clamp(24px,5.4vw,128px);
+  --yh-top:clamp(18px,5.6vh,84px);
+  --yh-bottom:clamp(20px,6.2vh,96px);
+  --yh-gutter:clamp(16px,2.2vw,36px);
+
+  /* 6 · 切角。主按钮右下角切一刀；工具按钮切得更急。 */
+  --yh-cut-action:polygon(0 0,100% 0,100% 72%,92% 100%,0 100%);
+  --yh-cut-tool:polygon(0 0,100% 0,100% 78%,78% 100%,0 100%);
+  --yh-cut-tab:polygon(0 0,100% 0,100% 77%,calc(100% - 8px) 100%,0 100%);
+
+  /* 7 · 动效。默认不要超过 550ms；这些曲线与源站同源。 */
+  --yh-ease:cubic-bezier(.18,.78,.21,1);
+  --yh-ease-snap:cubic-bezier(.19,.95,.2,1.22);
+  --yh-ease-settle:cubic-bezier(.18,.76,.19,1.1);
+  --yh-ease-bounce:cubic-bezier(.18,1.48,.32,1);
+  --yh-ease-accelerate:cubic-bezier(.69,.02,.17,1);
+  --yh-ease-glide:cubic-bezier(.16,.92,.22,1);
+  --yh-duration-home:528ms;
+  --yh-duration-ideas:535ms;
+  --yh-duration-gallery:548ms;
+  --yh-duration-log:526ms;
+
+  /* 8 · 材质与可访问性 */
+  --yh-depth:0 3px 12px rgba(17,17,17,.2);
+  --yh-rule:rgba(23,24,25,.22);
+  --yh-focus:#0080af;
+  --yh-selection:#fbed14;
+}
+
+/* =====================================================================
+   基础
+   ===================================================================== */
+.yh-page{
+  margin:0;
+  color:var(--yh-ink);
+  background:var(--yh-paper);
+  font:500 16px/1.45 var(--yh-font-body);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+.yh-page *,.yh-page *::before,.yh-page *::after{box-sizing:border-box}
+.yh-page ::selection{background:var(--yh-selection);color:var(--yh-ink)}
+.yh-page a{color:inherit;text-decoration:none}
+.yh-page button{font:inherit;color:inherit;cursor:pointer;border:0;margin:0;padding:0;background:none;border-radius:0;appearance:none}
+.yh-page button:disabled{opacity:.5;cursor:not-allowed}
+.yh-page img,.yh-page svg,.yh-page canvas{display:block;max-width:100%}
+.yh-page :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+  outline:3px solid var(--yh-focus);
+  outline-offset:3px;
+}
+.yh-page :is(.yh-button,.yh-tool):focus-visible{
+  outline:0;
+  box-shadow:inset 0 0 0 3px currentColor;
+}
+.yh-sr{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+
+/* =====================================================================
+   排版工具
+   ===================================================================== */
+.yh-display{
+  margin:0;
+  font-family:var(--yh-font-display);
+  font-weight:900;
+  font-stretch:118%;
+  font-size:clamp(3rem,9vw,8.5rem);
+  line-height:.82;
+  letter-spacing:-.045em;
+  text-transform:uppercase;
+}
+.yh-title{
+  margin:0;
+  font-family:var(--yh-font-zh);
+  font-weight:900;
+  font-size:clamp(2rem,4.6vw,4.4rem);
+  line-height:1.08;
+  letter-spacing:-.045em;
+}
+.yh-h2{
+  margin:0;
+  font-family:var(--yh-font-zh);
+  font-weight:900;
+  font-size:clamp(1.5rem,2.6vw,2.5rem);
+  line-height:1.15;
+  letter-spacing:-.03em;
+}
+.yh-kicker,.yh-mono{
+  font-family:var(--yh-font-mono);
+  font-weight:600;
+  font-size:.72rem;
+  line-height:1.3;
+  letter-spacing:.08em;
+  font-variant-numeric:tabular-nums;
+}
+.yh-kicker{text-transform:uppercase}
+.yh-copy{
+  font-size:clamp(.95rem,1.15vw,1.08rem);
+  line-height:1.65;
+  letter-spacing:.01em;
+  color:var(--yh-ink);
+}
+.yh-muted{color:var(--yh-muted)}
+.yh-accent{color:var(--yh-yellow)}
+.yh-field-cobalt{background:var(--yh-cobalt);color:var(--yh-cobalt-ink)}
+.yh-field-ink{background:var(--yh-ink);color:var(--yh-paper)}
+.yh-mark{
+  display:inline-block;
+  padding:.08em .28em .02em;
+  background:var(--yh-yellow);
+  color:var(--yh-ink);
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+}
+
+/* 条纹信号：三段斜线。用于小标签或标题旁的记号，而不是正文装饰。 */
+.yh-rule{
+  display:inline-flex;
+  align-items:center;
+  gap:.62em;
+  font:600 .72rem/1.2 var(--yh-font-mono);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.yh-rule::before{
+  content:"";
+  display:block;
+  flex:none;
+  width:2.7em;
+  height:.86em;
+  background:repeating-linear-gradient(117deg,currentColor 0 3px,transparent 3px 6px);
+}
+
+/* 纸面细网点。适合做页面底，不要压过正文。 */
+.yh-dotgrid{
+  background-color:var(--yh-paper);
+  background-image:radial-gradient(circle at 1px 1px,rgba(var(--yh-ink-rgb),.16) 1px,transparent 1.25px);
+  background-size:18px 18px;
+}
+.yh-halftone{
+  background-image:radial-gradient(circle,rgba(var(--yh-ink-rgb),.38) 1.1px,transparent 1.25px);
+  background-size:6px 6px;
+}
+.yh-notch{clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}
+.yh-crop{overflow:clip}
+.yh-tilt-left{rotate:-4deg}
+.yh-tilt-right{rotate:5deg}
+/* 套印错位：只给 96px+ 的展示字使用，不要用于正文。 */
+.yh-underprint{text-shadow:3px 3px 0 var(--yh-underprint-cyan),-2px -2px 0 var(--yh-underprint-red)}
+
+/* =====================================================================
+   控件
+   ===================================================================== */
+.yh-button,.yh-tool{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.67em;
+  min-height:44px;
+  color:var(--yh-ink);
+  background:var(--yh-yellow);
+  padding:.7em 1.2em;
+  font:800 1rem/1.2 var(--yh-font-body);
+  text-decoration:none;
+  clip-path:var(--yh-cut-action);
+  transition:background-color .2s,color .2s,transform .28s var(--yh-ease-settle);
+}
+.yh-button:hover{background:var(--yh-ink);color:var(--yh-yellow)}
+.yh-button:active,.yh-tool:active{transform:translateY(2px)}
+.yh-button--ghost{
+  background:var(--yh-white);
+  color:var(--yh-ink);
+  box-shadow:inset 0 0 0 1px var(--yh-rule);
+}
+.yh-button--ghost:hover{
+  background:var(--yh-ink);
+  color:var(--yh-white);
+  box-shadow:none;
+}
+.yh-button--ink{background:var(--yh-ink);color:var(--yh-white)}
+.yh-button--ink:hover{background:var(--yh-yellow);color:var(--yh-ink)}
+.yh-tool{
+  width:44px;height:44px;padding:0;flex:none;
+  background:var(--yh-white);
+  clip-path:var(--yh-cut-tool);
+}
+.yh-tool:hover,.yh-tool[aria-pressed="true"]{background:var(--yh-ink);color:var(--yh-yellow)}
+.yh-button svg,.yh-tool svg{width:1.3em;height:1.3em}
+.yh-button .yh-arrow{transition:transform .25s var(--yh-ease-settle)}
+.yh-button:hover .yh-arrow{transform:translateX(3px)}
+
+.yh-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:.5em;
+  min-height:26px;
+  padding:.2em .62em;
+  border:1px solid var(--yh-rule);
+  background:var(--yh-paper);
+  font:600 .68rem/1.2 var(--yh-font-mono);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.yh-tag[data-tone="ink"]{background:var(--yh-ink);color:var(--yh-white);border-color:var(--yh-ink)}
+.yh-tag[data-tone="yellow"]{background:var(--yh-yellow);color:var(--yh-ink);border-color:var(--yh-yellow)}
+
+.yh-sheet{
+  background:var(--yh-white);
+  padding:clamp(16px,2vw,32px);
+  box-shadow:var(--yh-depth);
+}
+
+/* 印刷对位十字，用 SVG 或伪元素均可。这里是可复用的 SVG 背景版本。 */
+.yh-regmark{
+  position:relative;
+}
+.yh-regmark::before{
+  content:"";
+  position:absolute;
+  right:10px;top:10px;
+  width:18px;height:18px;
+  background:
+    linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,
+    linear-gradient(currentColor,currentColor) center/1px 100% no-repeat;
+  opacity:.5;
+  pointer-events:none;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .yh-page *,.yh-page *::before,.yh-page *::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+  :root{
+    --yh-duration-home:0ms;
+    --yh-duration-ideas:0ms;
+    --yh-duration-gallery:0ms;
+    --yh-duration-log:0ms;
+  }
+}
