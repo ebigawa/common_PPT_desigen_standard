@@ -158,6 +158,17 @@ Morph 会按对象名称（或 PowerPoint 的自动匹配）在相邻页之间�
   `morph_continuity.py` 检查同名对象是否每页都在、同一原生类型、`!!field` 是否真正满版、`!!disc` 是否始终是主要圆盘（默认 ≥ 页面积 6%，最大/最小面积 ≤3×）、`!!orbit` 是否是椭圆而不是一条横线；`taste_audit.py` 检查软黄+亮钢同时当信号、逐块 fade/wipe 太多、单段上屏文字过长。检查不是审美本身，但能把“设了 Morph / 套了四个名字”的伪完成挡在交付前。
 - **渲染检查不能替代 Morph 检查。** LibreOffice 导出的图片/PDF 只说明静态页正确，不代表平滑真的播放；最后仍需在目标 PowerPoint 里逐页放映。
 
+### 5.3 空间感：平铺纸面 → 3D 透视（已验证）
+
+想把一页章节版面做成“整张纸进入透视”的空间转场时，**不要用 Cube / Flip / Rotate 页间转场**；用 **Morph + group 3D Rotation**：
+
+1. 把整块平铺纸面（纸板、顶栏、左侧竖题、内容、分隔线）组合成一个原生 group，命名 `!!plane`；背景、摄像头说明等留在组外（平面，不跟着转）。
+2. 复制成两页，`!!plane` 同名同结构。**两页都给 group 设相机**：`ThreeD.Perspective = -1`、`FieldOfView = 45`；平铺页 `RotationX/Y/Z = 0/0/0`，透视页如 `-21/18/-6`；透视页整组再缩到约 `0.90` 并轻微后退，避免出画。
+3. 两页都设为 Morph（by object），这段可给 **1.2s**（不是默认 0.7s）；不要在这段加对象级 fade。
+4. 用视频导出或实际放映逐帧检查：Morph 会补间 group 的 3D camera，中间帧应逐渐倾斜，而不是淡切。已有 `assets/slide-space-demo.pptx` 与 `references/spatial-motion.md` 可直接复用/核对参数。
+
+**边界：**只用于 section opener / 换场（8 页里 1–2 次）；透视页只留大标题、竖题、最多 3 条主项，删掉右端小字；文字在过渡中可能略微重影，最终静止帧应清晰；视频、3D 模型、图表不放进 3D 旋转的 group。PowerPoint 2019/365 之外可能不支持，必须给静态 PDF。详见 `references/spatial-motion.md`。
+
 ---
 
 ## 6. 如果一定要“完全像网页”

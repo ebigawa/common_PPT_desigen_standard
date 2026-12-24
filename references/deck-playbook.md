@@ -96,7 +96,7 @@
 - 标题 4–10 个中文字或一个短句；能用动词就不用形容词。
 - 每页正文 ≤ 3 条，每条 ≤ 2 行；单段可见文字 ≤50 字（>60 字报错），每页上屏 120–220 字最佳、≤300（参考/附录除外）；超过就拆页、改图，或把解释写进讲者备注。**备注不是第二条正文**。
 - 术语第一次出现给英文标签（等宽小字），之后不再重复。
-- 不写感叹号、emoji、空泛热词；不编造假数据。**课堂/答辩不用 `？！`、网络热词、巨型问号或 clickbait 句式**；提问最多 1 个，用判断句承担观点。
+- 不写感叹号、emoji、空泛热词；不编造假数据。**课堂/答辩默认不用 `？！`、网络热词、巨型问号或 clickbait 句式**；提问最多 1 个，用判断句承担观点；用户明确要整活时例外。
 - 页眉微标签可以是项目代号与页码，如 `SHEET 03 / 08 · FIELD NOTES`。
 
 ---
@@ -257,7 +257,8 @@
   python assets/tools/morph_transition.py --check 交付.pptx
   ```
   默认写入 `p159:morph option="byObject"`、`p14:dur="700"` 及旧版 fade 回退，放在 `p:clrMapOvr` 之后；重复运行不会叠加。在生成脚本中可在 `prs.save()` 前调用 `apply_morph_all(prs)`。也可在 PowerPoint 里逐页设置，或 PowerPoint COM 对**所有页**循环设 `SlideShowTransition.EntryEffect = 3954`。
-- **模板与演示**：`slide-template.pptx`、`slide-template-endfield.pptx`、`slide-3d-model-demo.pptx`、`slide-animation-demo.pptx`、`mode-examples.pptx` 及 3D base 已逐页写入 Morph。它们是版式种子；替换真实内容后仍要重新设计并命名接力对象，不能只保留切换设置就把整页图片换掉。
+- **模板与演示**：`slide-template.pptx`、`slide-template-endfield.pptx`、`slide-3d-model-demo.pptx`、`slide-animation-demo.pptx`、`mode-examples.pptx`、`guided-example.pptx`、`slide-space-demo.pptx` 及 3D base 已逐页写入 Morph。它们是版式种子；替换真实内容后仍要重新设计并命名接力对象，不能只保留切换设置就把整页图片换掉。
+- **空间感 / 透视**：需要“平铺章节页 → 3D 透视平面”时，用 `spatial-motion.md` 的 `!!plane` group 方案（两页都设 3D camera，Morph 1.2s）；不要用 Cube/Flip 转场。空间感只做 1–2 个 section moment，透视页删掉右端小字，只保留大字与 3 条主项。
 - **目标版本**：PowerPoint 2019/365（Windows/macOS）或 Microsoft 365。WPS、Keynote、Google Slides、旧版可能回退淡出或丢失部分效果；给静态 PDF 并说明“平滑需在支持的 PowerPoint 中播放”。不要宣称未实测的版本。
 - **渲染工具 ≠ 动画验证**：LibreOffice 导出的 PNG/PDF 只能确认静态版式；还需在目标 PowerPoint 放映观察实际补间。
 - **完全像网页**：仅当必须时用 H.264 MP4（单击播放）、GIF/APNG 小范围或网页伴页；页间仍保持平滑，不用宏模拟 hover。
@@ -309,7 +310,7 @@ r.font.color.rgb = RGBColor(0x17, 0x18, 0x19)
 
 - [ ] 16:9；页边、栏宽、页眉页脚、页码一致。
 - [ ] **先完成引导式设计**：已问清场景/听众/内容/硬约束，已给设计简报与方向推荐，逐页故事板（含 Morph 接力）已获确认，或用户明确授权免问并记录了假设。
-- [ ] **视觉命题成立**：能用一句内容→机制说清，且 ≥3 页在真正变奏；不是只套“纸点 + 黄条 + 大黑字 + 三栏 + 黑带”。有 register，课堂/答辩无 `？！`、网络热词与空泛巨型问号。
+- [ ] **视觉命题成立**：能用一句内容→机制说清，且 ≥3 页在真正变奏；不是只套“纸点 + 黄条 + 大黑字 + 三栏 + 黑带”。有 register，课堂/答辩默认无 `？！`、网络热词与空泛巨型问号（用户明确整活时例外）。
 - [ ] **构图有变化**：8 页里等宽三栏 ≤1、满宽黑带 ≤1、巨型问号 ≤1；至少 1 页留白/静页；内页不是模板逐页填充。
 - [ ] **上屏预算**：单段 ≤50 字（>60 报错）、每页 ≤300（参考/附录除外）；解释在备注；引用只留安静来源行。
 - [ ] 安静页每页只有一个主动作/主强调色；信号黄只出现在当前项/关键动作/读数。跳脱页有明确主色场，专色不超过 2 个。
