@@ -108,9 +108,9 @@ Morph 会按对象名称（或 PowerPoint 的自动匹配）在相邻页之间�
 
 ## 4. 对象级辅助动画：克制使用
 
-**前提：页间已经是 Morph。** 对象级动画只服务同页的细节层次，不取代页面接力。
+**前提：页间已经是 Morph。** 对象级动画只服务同页的细节层次，不取代页面接力。**默认不用任何对象级入场动画**：像“三栏逐列淡入、四段文字逐段淡入、每页五六组 fade/wipe”会让一份 Morph deck 读起来仍是普通点击式 PPT，并抢走同名对象接力的注意力。确实需要一个揭示时，一页最多 1 个、全稿最多 3 个（硬上限由 `taste_audit.py` 检查），其余信息直接静态呈现。
 
-- **入场**：淡入、同页擦除，时长 0.25–0.45s；一页最多 3–5 个辅助入场；不要逐字打字机。
+- **入场**：默认 0 个。确需时淡入或同页擦除一次，时长 0.25–0.45s；一页最多 1 个、全稿最多 3 个；绝不逐列/逐段淡入或逐字打字机。
 - **环境性机械运动**：圆盘慢转 8–14s 或路径小点；只在观众会停留且不干扰阅读的页面使用，不强制自动长循环。
 - **强调**：对一个数字/当前步骤一次轻微变化；不要连续闪，不用弹跳/旋转飞入。
 - **触发器**：单击某个图形 → 同页显示/移动对象；不要用宏模拟 hover。
@@ -120,7 +120,7 @@ Morph 会按对象名称（或 PowerPoint 的自动匹配）在相邻页之间�
 | 动作 | 时长 |
 | --- | --- |
 | 页面转场 / 平滑（Morph） | 默认 0.7s（0.45–0.8s） |
-| 元素淡入/擦除（同页辅助） | 0.25–0.45s |
+| 元素淡入/擦除（同页辅助） | 默认 0 个；确需时 0.25–0.45s，一页 ≤1、全稿 ≤3 |
 | 卡片/图层状态展开（Morph） | 0.6–0.8s |
 | 环境性慢转 | 8–14s（仅在必要时） |
 | 节点标签错峰 | 0.08–0.15s 间隔 |
@@ -149,6 +149,13 @@ Morph 会按对象名称（或 PowerPoint 的自动匹配）在相邻页之间�
 - 在自己的生成脚本中可在 `prs.save()` 前调用 `apply_morph_all(prs)`；已有的 `assets/tools/build_pptx.py`、`build_endfield_pptx.py`、`build_animation_demo.py`、`build_mode_examples.py` 与 3D base 都这样做。
 - **PowerPoint COM（已验证）**：`Slide.SlideShowTransition.EntryEffect = 3954` 是 Morph by object；必须对每一页循环设置，不能只设置第 2 页。
 - `--check` 应输出每页 `morph / duration / option`；只要有一页不是 Morph 就以非零状态退出，修好再交付。XML 的具体写法可查看 `assets/tools/morph_transition.py`，不要手写命名空间猜。
+- **还要查锚点是不是“真的主角”**：`morph_transition.py --check` 只能证明每页有平滑，不能证明同一个 `!!disc` 没被拿去当 0.98 in 的小章或者最后少了一页。新工具：
+  ```sh
+  python assets/tools/morph_continuity.py --check <交付.pptx> \
+      --anchors "!!field,!!title,!!disc,!!orbit"
+  python assets/tools/taste_audit.py --check <交付.pptx>
+  ```
+  `morph_continuity.py` 检查同名对象是否每页都在、同一原生类型、`!!field` 是否真正满版、`!!disc` 是否始终是主要圆盘（默认 ≥ 页面积 6%，最大/最小面积 ≤3×）、`!!orbit` 是否是椭圆而不是一条横线；`taste_audit.py` 检查软黄+亮钢同时当信号、逐块 fade/wipe 太多、单段上屏文字过长。检查不是审美本身，但能把“设了 Morph / 套了四个名字”的伪完成挡在交付前。
 - **渲染检查不能替代 Morph 检查。** LibreOffice 导出的图片/PDF 只说明静态页正确，不代表平滑真的播放；最后仍需在目标 PowerPoint 里逐页放映。
 
 ---
@@ -171,7 +178,7 @@ Morph 做不到滚动驱动、实时弹簧物理、Canvas/WebGL 着色器、真�
 - **第 3 页状态 C（可选）**：`!!layer-signal` 继续放大为视觉主角，其他层缩到边注；文字换成对应说明但保持同样式。每页都设置平滑。
 - **观众不点也能读**：每页标题和说明已经成立；Morph 只是帮他们“看见”连续性。
 
-> 本 skill 的模板与演示（`assets/slide-template.pptx`、`slide-template-endfield.pptx`、`slide-animation-demo.pptx`、`slide-3d-model-demo.pptx`、`mode-examples.pptx`、`guided-example.pptx`）均已逐页写入 Morph 作为底线。`guided-example.pptx` 更进一步示范了**每页四个同名连续对象**（`!!field` / `!!title` / `!!disc` / `!!orbit`）怎样成为真正的版面接力链：`!!field` 改色场，`!!title` 迁移并改字号，`!!disc` 从墨盘变软黄圆、奶油圆、图标盘、太阳、舞台、边界圆、100% 表盘，`!!orbit` 随之换色/转向；同时第 3 页用原生分层形状搭出设计过的钢蓝场。其故事板与检查记录见 `references/guided-example.md`。模板是版式种子：替换成真实项目时仍要按上面的命名、分组、连续链重新配对；不要只继承切换设置而不做兼容设计。
+> 本 skill 的模板与演示（`assets/slide-template.pptx`、`slide-template-endfield.pptx`、`slide-animation-demo.pptx`、`slide-3d-model-demo.pptx`、`mode-examples.pptx`、`guided-example.pptx`）均已逐页写入 Morph 作为底线。`guided-example.pptx` 更进一步示范了**每页四个同名连续对象**（`!!field` / `!!title` / `!!disc` / `!!orbit`）怎样成为真正的版面接力链：`!!field` 改色场，`!!title` 迁移并改字号，`!!disc` 从墨盘变软黄圆、奶油圆、图标盘、太阳、舞台、边界圆、100% 表盘，`!!orbit` 随之换色/转向；同时第 3 页用原生分层形状搭出设计过的钢蓝场。其故事板与检查记录见 `references/guided-example.md`。模板是版式种子，还没有四个 `!!` 连续锚点；替换成真实项目时仍要按上面的命名、分组、连续链重新配对，不能用“小章、横线、丢失”来凑 `!!` 名字。**不要只继承切换设置而不做兼容设计。**
 
 ---
 

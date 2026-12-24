@@ -32,12 +32,17 @@
 【设计简报】
 主题 / 一句话主张：Field Terminal / 现场终端——从界面、加载与空间的研究，长成一套能做 PPT 的设计系统。
 用途与听众：设计团队内部分享；听众是设计 / 产品 / 市场；目标是理解取舍并会套用模板。
+视觉命题（内容 → 图形机制）：**同一个圆盘，从墨盘/表盘一路变成读数、图标盘、太阳、舞台、边界与 100% 表盘**；每页用这个母题承载“从界面研究 → 系统 → 交付”的状态变化。
+语体 / register：编辑式内部分享，克制、判断先行；没有感叹号 / 网络热词 / 巨型问号。
+色彩模式：纸白 + 软黄（提问 / 换场 / 收尾）+ 设计钢蓝场（系统 / 图标 / 边界）；不混用亮钢信号。
 内容基础：已有研究、模板、图标和模式例图；案例数据待补，不使用假数据。
 硬约束：8 页、中文、16:9、全篇平滑（Morph）、钢蓝场必须有设计、无游戏素材。
 默认：Arial Black / Consolas / 微软雅黑；纸白 + 软信号黄 #E9DD3E + 钢蓝 #50798F / #6694AE。
 ```
 
 **推荐方向：A × B 混合。** 纸白 / 软黄承担提问与阅读页，设计过的钢蓝场承担系统、图标与边界页；全稿使用同一套编号、圆盘/轨道、字体与留白，不做成两套风格拼接。
+
+**视觉命题的选择**：不选“大圆 + 黄线 + 大标题”这种语法；选“一个圆盘贯穿八页、每次变成不同的对象”。页 02 的 04 圆、页 03 的奶油盘、页 04 的图标盘、页 05 的太阳、页 06 的舞台、页 07 的边界圆、页 08 的 100% 表盘都是同一个 `!!disc`；这才让“每页一个主角”的连续性成立。详见 `art-direction.md`。
 
 ---
 
@@ -97,6 +102,8 @@
 已按确认的故事板完成 8 页：assets/guided-example.pptx
 选用：A×B 混合；第 1/3/4/7 页是设计过的钢蓝场，第 2/5/8 页纸白 + 软黄，第 6 页纸白 3D。
 全篇平滑：8/8 页 Morph（byObject，700 ms）；每页都有 !!field / !!title / !!disc / !!orbit。
+锚点：morph_continuity.py PASS；!!disc 八页都是 19.7–22.1% 页面积的主盘；!!orbit 八页都是椭圆，不是横线；!!title 是各页真正主标题。
+Taste：taste_audit.py PASS；没有软黄+亮钢同页信号，0 个对象级 fade/wipe，单段最长 57 字；8 页里只有一页信息较密（页 07 的边界/读数），已人工核对为“数据页”而非正文墙。
 检查：逐页导出 1600×900；钢蓝小字可读；无溢出；无游戏素材。
 默认假设：案例数据未补，不编造；3D 页面用 PNG 静帧；实际放映请在目标 PowerPoint 2019/365 再确认一次。
 你希望我先改哪一块：内容取舍 / 节奏 / 风格 / 平滑接力 / 无需修改？
@@ -109,7 +116,8 @@
 - [ ] 故事板是否写清每页的 Morph 接力，而不是只写“用平滑”？
 - [ ] 每个相邻对是否至少有一个主视觉接力（这里：`!!disc` + 标题 + 色场 + 轨道）？
 - [ ] 大面积钢蓝是否至少有叠加层级，而不是纯色平涂？
-- [ ] 是否运行了 `morph_transition.py --check`，并逐页导出渲染检查？
+- [ ] 是否运行了 `morph_transition.py --check`、`morph_continuity.py --check`、`taste_audit.py --check`，并逐页导出渲染检查？
+- [ ] 是否写了视觉命题与 register，并过了 `art-direction.md` 第 8 节 taste gate（单段 ≤50/≤60、上屏总量 ≤300、无荧光笔、三栏/黑带/问号各 ≤1）？
 - [ ] 是否说明了 PowerPoint 版本限制、3D/动画回退和原创素材边界？
 
 ---
@@ -125,6 +133,8 @@
 
 ```sh
 python assets/tools/morph_transition.py --check assets/<your-deck>.pptx
+python assets/tools/morph_continuity.py --check assets/<your-deck>.pptx --anchors "!!field,!!title,!!disc,!!orbit"
+python assets/tools/taste_audit.py --check assets/<your-deck>.pptx
 ```
 
 应该看到 `PASS` 和逐页 `OK morph [byObject, 700 ms]`；再在桌面 PowerPoint 逐页放映确认配对。

@@ -14,21 +14,25 @@ A working design system and a guided workflow for building PowerPoint decks that
 - **Guided design is the default.** The agent interviews first, writes a design brief, recommends a direction and asks the user to confirm a page-by-page storyboard (with the Morph relay for every page) before building.
 - **Every slide must use PowerPoint Morph / 平滑.** The delivered deck is a continuity chain: pages share named native objects (`!!field`, `!!title`, `!!disc`, `!!orbit` in the worked example) that move, scale and change colour. All decks in this repository pass `assets/tools/morph_transition.py --check`.
 - **Steel-blue fields are designed, not flat.** Large steel fields layer field colour, ghost typography, cream orbital arcs / stars, grid / halftone and deep-blue slices. Prebuilt fields live in `assets/steel-bg-*.jpg`; the native layered recipe is demonstrated in `assets/guided-example.pptx` page 3.
+- **Taste is a gate, not a suggestion.** `references/art-direction.md` defines the content-specific visual proposition, register, colour discipline (no soft yellow + bright steel co-signal), composition variety, on-screen word budget, and anti-template rules. `assets/tools/taste_audit.py` and `morph_continuity.py` catch the hard failures; the agent must still look at the rendered pages.
 - **A shared paper / ink / soft-yellow / steel-blue system.** Includes two 8-page templates, a 6-page colour-mode review, an 8-page guided example, a native-GLB + Morph demo, a 6-slide icon system, loading screens and transition frames, plus a web companion starter.
 - **Study only, no borrowed artwork.** No game assets, characters, logos or the supplied reference image are distributed. All steel fields, icons, loading screens and the 3D model are original. See `NOTICE.md` and `references/source-index.md`.
 
 ## Quick start
 
 1. Read `SKILL.md` for the hard rules, palette, workflow and asset map.
-2. For any new or substantially changed deck, read `references/guided-design.md` and follow G0–G5.
+2. For any new or substantially changed deck, read `references/guided-design.md` and `references/art-direction.md`; follow G0–G5 and write a visual proposition before the storyboard.
 3. Start from `assets/slide-template.pptx` (A · Field Notes) or `assets/slide-template-endfield.pptx` (B · Field Terminal), or study `assets/guided-example.pptx` for a full guided, four-anchor Morph chain.
 4. After building, verify every slide:
 
 ```sh
 python assets/tools/morph_transition.py --check assets/<your-deck>.pptx
+python assets/tools/morph_continuity.py --check assets/<your-deck>.pptx \
+    --anchors "!!field,!!title,!!disc,!!orbit"
+python assets/tools/taste_audit.py --check assets/<your-deck>.pptx
 ```
 
-5. Load the `office` skill (if available in your DSH environment), render every page and inspect for overflow, overlap, contrast and font substitution before delivery.
+5. Load the `office` skill (if available in your DSH environment), render every page and inspect for overflow, overlap, contrast and font substitution before delivery. Then pass the taste gate in `references/art-direction.md` §8.
 
 ## Included examples
 
@@ -52,6 +56,8 @@ README.md                this overview
 references/              guided design, animation/Morph, layout, research and web notes
 assets/                  templates, worked examples, previews, icons, backgrounds, fonts, tools
 ```
+
+New in this revision: `references/art-direction.md`, `assets/tools/morph_continuity.py`, and `assets/tools/taste_audit.py`. They turn the “mechanical pass but wrong flavour” gap into explicit gates: a visual proposition, real anchor roles, colour/animation discipline, composition variety and on-screen text budgets.
 
 ## Rebuild / verify
 

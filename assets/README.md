@@ -15,7 +15,9 @@ A 是纸面编辑起点；B 是加载/图标/3D/切换内容的现场终端起�
 
 **引导式设计**：开始项目先走 `../references/guided-design.md`：向用户问清场景/听众/内容/约束 → 回执设计简报 → 推荐方向 → 确认逐页故事板（含 Morph 接力）→ 再制作。用户明确说“直接做/不用问”才可跳过。完整示例见 `../references/guided-example.md`：四个问题 → 简报 → 逐页故事板 → `guided-example.pptx`。
 
-**全篇平滑（Morph）**：本包所有 `.pptx` 的每一页（含封面、说明页与收尾）都已写入 PowerPoint“平滑/Morph”切换（`p159:morph option="byObject"`，`p14:dur="700"`，带旧版淡出回退）。模板是版式种子：换项目内容时必须用同名原生对象设计连续接力，不能只继承切换设置而把每页换成互不相关的整页位图。用 `tools/morph_transition.py --check <file.pptx>` 检查交付件，任何一页不是 Morph 都不算通过。详见 `../references/ppt-animation.md`。
+**味道 / art direction**：先读 `../references/art-direction.md`。A/B 只是语法；必须在故事板前写一条内容专属的**视觉命题**、register 与色彩模式。硬规则：软黄 `#E9DD3E` 与亮钢 `#79AAC3` 不共页当信号；不用荧光笔式高亮；8 页里等宽三栏 ≤1、满宽黑带 ≤1、巨型问号 ≤1、至少 1 页留白；每页单段 ≤50 字（>60 报错）、总量 ≤300；对象级 fade/wipe 默认 0。6 页以上至少一个设计钢蓝场/结构面板（除非用户明确纯纸面）。用小工具 `tools/taste_audit.py --check <file.pptx>` 查硬伤；视觉命题、构图与语体仍要人看。
+
+**全篇平滑（Morph）**：本包所有 `.pptx` 的每一页（含封面、说明页与收尾）都已写入 PowerPoint“平滑/Morph”切换（`p159:morph option="byObject"`，`p14:dur="700"`，带旧版淡出回退）。模板是版式种子：换项目内容时必须用同名原生对象设计连续接力，不能只继承切换设置而把每页换成互不相关的整页位图。用 `tools/morph_transition.py --check <file.pptx>` 检查每页 Morph，再用 `tools/morph_continuity.py --check <file.pptx> --anchors "!!field,!!title,!!disc,!!orbit"` 检查锚点是否真的演同一角色（`!!disc` 不能缩成小章、`!!orbit` 不能是横线、末页不能丢）；两个都通过才算 Morph 完成。详见 `../references/ppt-animation.md`。
 
 本包**不包含** YHMX 的 CC BY-NC 成图，也不包含任何《明日方舟：终末地》游戏原图、Logo、角色、字体、模型、UI 截图或用户提供的参考图。B 的加载屏、图标、3D 模型、分镜与模板均为原创重制。来源、许可与边界见 `../NOTICE.md`。
 
@@ -65,6 +67,8 @@ A 是纸面编辑起点；B 是加载/图标/3D/切换内容的现场终端起�
 | --- | --- |
 | `tools/b_common.py` | B 方向共享助手：色板、字体、圆盘/刻度/模型舞台、加载弧、编号徽章、页眉页脚。 |
 | `tools/morph_transition.py` | **全篇平滑工具**：`--apply` 给每页写入/更新 Morph（可重复），`--check` 逐页审计并列出 option/时长；非全页 Morph 时非零退出。也是 `apply_morph_all(prs)` 的导入源。 |
+| `tools/morph_continuity.py` | **锚点语义检查**：同名锚点是否每页都在、类型一致、`!!disc` 面积/比例、`!!orbit` 是否为椭圆、`!!field` 是否满版；抓“为通过检查而命名”的假连续链。 |
+| `tools/taste_audit.py` | **taste 硬伤检查**：软黄+亮钢共信号、对象级 fade/wipe 数量、单段 >60 字与上屏密度；输出逐页统计。 |
 | `tools/build_pptx.py` | 生成 A 模板 `slide-template.pptx`（保存前自动 `apply_morph_all`）。 |
 | `tools/build_animation_demo.py` | 生成 A 动效 `slide-animation-demo.pptx`（全 3 页 Morph；`!!sun` 跨到说明页）。 |
 | `tools/build_endfield_pptx.py` | 生成 B 模板 `slide-template-endfield.pptx`（保存前自动逐页设 Morph）。 |
@@ -105,15 +109,16 @@ python assets/tools/build_guided_example.py
 - A、B 模板脚本会直接覆盖对应 `.pptx`；改完必须用 PowerPoint 逐页渲染 1600×900，检查溢出、重叠、断行、字体替换与对比度。B 的钢蓝页尤其检查小字号可读性。
 - 3D 演示需桌面 PowerPoint；`finish_3d_demo.ps1` 会输出 `slide-3d-model-demo.pptx` 并逐页设置 `EntryEffect=3954`（Morph）。
 - 生成/修改后先检查：`python assets/tools/morph_transition.py --check assets/slide-template.pptx assets/slide-template-endfield.pptx assets/slide-animation-demo.pptx assets/slide-3d-model-demo.pptx assets/mode-examples.pptx assets/guided-example.pptx`。应该每份都 `PASS`、每页 `OK morph [byObject, 700 ms]`；再在 PowerPoint 逐页放映看连续接力。引导式示例的 `!!field` / `!!title` / `!!disc` / `!!orbit` 四锚点每页都齐全，可作为新 deck 的命名参考。
+- 对真实交付件再加两道闸：`python assets/tools/morph_continuity.py --check <交付.pptx> --anchors "!!field,!!title,!!disc,!!orbit"` 与 `python assets/tools/taste_audit.py --check <交付.pptx>`。模板和模式例图没有完整四锚点链，它们是语法参考，不能原样当交付；请按 `guided-example.pptx` 的方法命名并设计自己的链。两个检查都通过后再过 `../references/art-direction.md` 第 8 节 taste gate。
 - 资产与示例的图片是原创或由本包脚本生成；不包含用户参考图。
 
 ---
 
 ## 在项目中使用
 
-1. **先引导用户**：按 `../references/guided-design.md` 问清场景/听众/内容/约束，回执设计简报、推荐 A/B/混合，确认逐页故事板及 Morph 接力后再制作；用户明确授权免问才跳过。
+1. **先引导用户**：按 `../references/guided-design.md` 问清场景/听众/内容/约束，回执设计简报、推荐 A/B/混合，加一条**视觉命题与 register**（见 `../references/art-direction.md`），确认逐页故事板、上屏预算及 Morph 接力后再制作；用户明确授权免问才跳过。
 2. **选起点**：研究/编辑/纸面 → A；加载/图标/切换/3D/发布 → B。共享同一配色与几何，可在同一 deck 内切换页面模式，但保持色板、字体、刻度/编号、页眉页脚一致。
-3. **PPT**：复制对应模板另存；用 `../references/deck-playbook.md` / `../references/endfield-study.md` 的页序替换内容；接力对象用同名原生形状/文本并整组处理，不要每页换整张位图。全页设 Morph，保留 16:9、页边与字号对比；逐页渲染检查并运行 `morph_transition.py --check`。
+3. **PPT**：复制对应模板另存；按新的视觉命题重组页面任务（**不要逐页照搬模板**）；上屏只留主张/证据/标签，解释进备注；接力对象用同名原生形状/文本并整组处理，不要每页换整张位图。全页设 Morph，保留 16:9、页边与字号对比；逐页渲染检查并运行 `morph_transition.py --check`、`morph_continuity.py --check`、`taste_audit.py --check` 与 taste gate。
 4. **加载/切换**：B 的加载页是“场景 + 极简 HUD + 68% 示意进度”；切换页是“场景 A → 遮罩 → 故障 → 场景 B”四圆帧 + 三种实现。页间**一律平滑 Morph**，用同名色块/圆形/状态对象接力；Wipe/故障/序列帧只作对象级辅助或视频。不要伪造真实进度或把每页都做成加载屏。
 5. **3D**：桌面 PowerPoint 用原生 GLB + 同名两视角 Morph，全篇每页仍设平滑；复杂运动预渲染；Web/PDF/旧版保留 PNG 回退。详见 `../references/ppt-models.md`。
 6. **网页（可选）**：复制 `yhmx-tokens.css`、`fonts/`、`starter-web.html`；钢蓝变量为 `--yh-cobalt` / `--yh-poster-blue`（已指向 `#50798f`）与 `--yh-steel-lt:#6694ae`。结构参考 `../references/web-playbook.md`。
