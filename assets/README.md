@@ -19,7 +19,7 @@ A 是纸面编辑起点；B 是加载/图标/3D/切换内容的现场终端起�
 
 **全篇平滑（Morph）**：本包所有 `.pptx` 的每一页（含封面、说明页与收尾）都已写入 PowerPoint“平滑/Morph”切换（`p159:morph option="byObject"`，`p14:dur="700"`，带旧版淡出回退）。模板是版式种子：换项目内容时必须用同名原生对象设计连续接力，不能只继承切换设置而把每页换成互不相关的整页位图。用 `tools/morph_transition.py --check <file.pptx>` 检查每页 Morph，再用 `tools/morph_continuity.py --check <file.pptx> --anchors "!!field,!!title,!!disc,!!orbit"` 检查锚点是否真的演同一角色（`!!disc` 不能缩成小章、`!!orbit` 不能是横线、末页不能丢）；两个都通过才算 Morph 完成。详见 `../references/ppt-animation.md`。
 
-**空间感 / 透视**：`slide-space-demo.pptx` 验证了「平铺纸面 → 3D 透视」也能留在 Morph 里：整块纸面 group `!!plane`，两页都设 3D camera，第 2 页 RotationX/Y/Z = −21/18/−6°、FOV 45°、整组缩到 0.90，两页 Morph 1.2s。Morph 补间 group 的 3D rotation；不是 Cube/Flip 页间转场。`slide-space-demo.gif` 是动画预览，`slide-space-demo-preview.png` 是平铺/中间/透视三态；完整做法、限制与调试见 `../references/spatial-motion.md`。
+**空间感 / 十字骨架**：`slide-space-demo.pptx` 验证了「x/y 十字 + 象限标题 + 要点从 x 落下」的 opener：状态 1 只有十字和两个标题，节标题在 Q1、下缘切 x，主标题在 Q3、竖排平行 y；状态 2 轴线斜交（x −5°、y −12°），页间 Morph 1.0s；状态 2 才出现的 3 条要点**各自**一条 Wipe from top（After Previous，0.42s each），依次从 x 下方擦出。**不要 group 成一条 Wipe**——实测 PowerPoint 365 会把组 Wipe 变成软淡入；逐条才有上边缘切分。全稿这 3 个对象动画占满额度，只放 1 次这样的 opener。`slide-space-demo.gif` 是动画预览，`slide-space-demo-preview.png` 是四态（平铺 / Morph / Wipe / 完成）；完整做法、限制与调试见 `../references/spatial-motion.md`。
 
 本包**不包含** YHMX 的 CC BY-NC 成图，也不包含任何《明日方舟：终末地》游戏原图、Logo、角色、字体、模型、UI 截图或用户提供的参考图。B 的加载屏、图标、3D 模型、分镜与模板均为原创重制。来源、许可与边界见 `../NOTICE.md`。
 
@@ -35,7 +35,7 @@ A 是纸面编辑起点；B 是加载/图标/3D/切换内容的现场终端起�
 | `slide-preview.png` | A 模板 8 页总览。 |
 | `slide-animation-demo.pptx` | A Morph 演示：三卡从叠压到扇形展开，第 3 页讲做法；全 3 页已设 Morph（第 2→3 页 `!!sun` 缩为小圆标接力）。 |
 | `slide-animation-preview.png` | Morph 演示 3 页预览。 |
-| `slide-space-demo.pptx` / `slide-space-demo-preview.png` / `slide-space-demo.gif` | **空间感演示**：2 页；平铺的章节纸面 → 整组 3D 透视；`!!plane` 同组同结构；两页 Morph 1.2s；GIF 展示动画，PNG 展示三态。 |
+| `slide-space-demo.pptx` / `slide-space-demo-preview.png` / `slide-space-demo.gif` | **空间感 opener**：2 页；x/y 十字骨架、Q1 节标题切 x、Q3 主标题平行 y；状态 2 轴线斜交 + 3 条逐条 Wipe from top（3×0.42s）把要点从 x 下拉；Morph 1.0s；PNG 四态、GIF 动画。 |
 | `yhmx-tokens.css` | CSS 变量与基础组件；蓝色变量已统一为钢蓝。 |
 | `starter-web.html` | 单页网页示例：Hero、三栏、拆开/合拢、钢蓝印样区、读数、页脚。 |
 | `starter-web-preview.png` | 网页首屏截图（1440×900）。 |
@@ -74,7 +74,7 @@ A 是纸面编辑起点；B 是加载/图标/3D/切换内容的现场终端起�
 | `tools/taste_audit.py` | **taste 硬伤检查**：软黄+亮钢共信号、对象级 fade/wipe 数量、单段 >60 字与上屏密度；输出逐页统计。 |
 | `tools/build_pptx.py` | 生成 A 模板 `slide-template.pptx`（保存前自动 `apply_morph_all`）。 |
 | `tools/build_animation_demo.py` | 生成 A 动效 `slide-animation-demo.pptx`（全 3 页 Morph；`!!sun` 跨到说明页）。 |
-| `tools/build_space_demo.py` / `tools/finish_space_demo.ps1` | 生成/完成 2 页空间感演示：group `!!plane`、两页 3D camera 与 Morph 1.2s。 |
+| `tools/build_space_demo.py` / `tools/finish_space_demo.ps1` | 生成/完成 2 页空间感 opener：x/y 矩形轴、象限标题、Morph 1.0s、三条逐条 Wipe from top（0.42s each）。 |
 | `tools/build_endfield_pptx.py` | 生成 B 模板 `slide-template-endfield.pptx`（保存前自动逐页设 Morph）。 |
 | `tools/build_endfield_3d_demo.py` | 生成 B 3D 基础版式 `tools/slide-3d-model-demo-base.pptx`（全 3 页预置 Morph）。 |
 | `tools/finish_3d_demo.ps1` | 用桌面 PowerPoint COM 插入 `field-terminal.glb`、旋转第 2 页、对**所有页**设 Morph，输出 `slide-3d-model-demo.pptx`。 |
@@ -110,12 +110,13 @@ pwsh -File assets/tools/finish_3d_demo.ps1
 python assets/tools/build_guided_example.py
 python assets/tools/build_space_demo.py
 pwsh -File assets/tools/finish_space_demo.ps1
+python assets/tools/morph_transition.py --apply --duration 1000 assets/slide-space-demo.pptx
 ```
 
 - A、B 模板脚本会直接覆盖对应 `.pptx`；改完必须用 PowerPoint 逐页渲染 1600×900，检查溢出、重叠、断行、字体替换与对比度。B 的钢蓝页尤其检查小字号可读性。
 - 3D 演示需桌面 PowerPoint；`finish_3d_demo.ps1` 会输出 `slide-3d-model-demo.pptx` 并逐页设置 `EntryEffect=3954`（Morph）。
 - 生成/修改后先检查：`python assets/tools/morph_transition.py --check assets/slide-template.pptx assets/slide-template-endfield.pptx assets/slide-animation-demo.pptx assets/slide-3d-model-demo.pptx assets/mode-examples.pptx assets/guided-example.pptx`。应该每份都 `PASS`、每页 `OK morph [byObject, 700 ms]`；再在 PowerPoint 逐页放映看连续接力。引导式示例的 `!!field` / `!!title` / `!!disc` / `!!orbit` 四锚点每页都齐全，可作为新 deck 的命名参考。
-- 空间感演示另查：`python assets/tools/morph_transition.py --check assets/slide-space-demo.pptx` 应为 2/2 Morph；`python assets/tools/morph_continuity.py --check assets/slide-space-demo.pptx --anchors "!!plane"` 应为 PASS。两端相机与 3D rotation 已由 finish 脚本设置；在 PowerPoint 里放映并逐页看中间帧是否倾斜（而不是淡切）。
+- 空间感演示另查：`python assets/tools/morph_transition.py --check assets/slide-space-demo.pptx` 应为 2/2 Morph（1.0s）；`python assets/tools/morph_continuity.py --check assets/slide-space-demo.pptx --anchors "!!x,!!y,!!section,!!main,!!origin"` 应为 PASS；`python assets/tools/taste_audit.py --check assets/slide-space-demo.pptx --max-slide-animations 3` 应数到 3 个对象动画（三条逐条 Wipe，全稿额度 3）。`bullet_1..3` 是状态 2 的入场对象（只在第 2 页），不要拿它们做连续锚点。在 PowerPoint 里逐帧看：Morph 期间无要点，Wipe 开始后 01→02→03 依次向下出现；每条的**上半截**先出现（若是整条发灰，说明误用了 group Wipe）。
 - 对真实交付件再加两道闸：`python assets/tools/morph_continuity.py --check <交付.pptx> --anchors "!!field,!!title,!!disc,!!orbit"` 与 `python assets/tools/taste_audit.py --check <交付.pptx>`。模板和模式例图没有完整四锚点链，它们是语法参考，不能原样当交付；请按 `guided-example.pptx` 的方法命名并设计自己的链。两个检查都通过后再过 `../references/art-direction.md` 第 8 节 taste gate。
 - 资产与示例的图片是原创或由本包脚本生成；不包含用户参考图。
 

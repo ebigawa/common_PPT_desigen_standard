@@ -158,16 +158,16 @@ Morph 会按对象名称（或 PowerPoint 的自动匹配）在相邻页之间�
   `morph_continuity.py` 检查同名对象是否每页都在、同一原生类型、`!!field` 是否真正满版、`!!disc` 是否始终是主要圆盘（默认 ≥ 页面积 6%，最大/最小面积 ≤3×）、`!!orbit` 是否是椭圆而不是一条横线；`taste_audit.py` 检查软黄+亮钢同时当信号、逐块 fade/wipe 太多、单段上屏文字过长。检查不是审美本身，但能把“设了 Morph / 套了四个名字”的伪完成挡在交付前。
 - **渲染检查不能替代 Morph 检查。** LibreOffice 导出的图片/PDF 只说明静态页正确，不代表平滑真的播放；最后仍需在目标 PowerPoint 里逐页放映。
 
-### 5.3 空间感：平铺纸面 → 3D 透视（已验证）
+### 5.3 空间感：十字骨架 + 要点从 x 落下（已验证）
 
-想把一页章节版面做成“整张纸进入透视”的空间转场时，**不要用 Cube / Flip / Rotate 页间转场**；用 **Morph + group 3D Rotation**：
+想要“极简十字线 + 象限标题 + 要点从 x 下拉下来”的 section opener 时，**不要用 Cube / Flip 页间转场，也不要把整页做成 3D 倾斜**；用 **Morph 斜交 + 三条逐条 Wipe from top**：
 
-1. 把整块平铺纸面（纸板、顶栏、左侧竖题、内容、分隔线）组合成一个原生 group，命名 `!!plane`；背景、摄像头说明等留在组外（平面，不跟着转）。
-2. 复制成两页，`!!plane` 同名同结构。**两页都给 group 设相机**：`ThreeD.Perspective = -1`、`FieldOfView = 45`；平铺页 `RotationX/Y/Z = 0/0/0`，透视页如 `-21/18/-6`；透视页整组再缩到约 `0.90` 并轻微后退，避免出画。
-3. 两页都设为 Morph（by object），这段可给 **1.2s**（不是默认 0.7s）；不要在这段加对象级 fade。
-4. 用视频导出或实际放映逐帧检查：Morph 会补间 group 的 3D camera，中间帧应逐渐倾斜，而不是淡切。已有 `assets/slide-space-demo.pptx` 与 `references/spatial-motion.md` 可直接复用/核对参数。
+1. **状态 1**：x 水平、y 垂直，交点放左下；节标题在 Q1 且下缘与 x 相切；主标题在 Q3 竖排、平行 y。**不放要点**（初始隐藏）。
+2. **状态 2**：两页同名同结构；x 转过交叉点约 **−5°**、y 约 **−12°**；节标题随 x 转、仍切 x；主标题随 y 转（270° + y 角）；交点可上移给 Q4 让位。页间只用 **Morph 1.0s**。
+3. 状态 2 才存在的三条要点 `bullet_1/2/3` **各自**加一条 Wipe from top（After Previous、各 0.42s），01→02→03 依次从 x 下方被擦出。**不要 group 成一条 Wipe**：PowerPoint 365 实测会把组 Wipe 渲成软淡入（整条发灰），逐条才有上边缘切分。三条 Wipe 是规则 13 的唯一例外，占满全稿 3 个对象动画额度；审计用 `--max-slide-animations 3`。整份 deck 只做 1 次这种 opener。
+4. 用视频导出逐帧检查：Morph 期间不应出现要点；Wipe 开始后第一条的**上半截**先出现。`assets/slide-space-demo.pptx` 与 `references/spatial-motion.md` 含已验证的角度、坐标系和 step；`taste_audit.py --max-slide-animations 3` 应数到 3 个对象动画。
 
-**边界：**只用于 section opener / 换场（8 页里 1–2 次）；透视页只留大标题、竖题、最多 3 条主项，删掉右端小字；文字在过渡中可能略微重影，最终静止帧应清晰；视频、3D 模型、图表不放进 3D 旋转的 group。PowerPoint 2019/365 之外可能不支持，必须给静态 PDF。详见 `references/spatial-motion.md`。
+**边界：**整份 deck 只做 1 次带三连 Wipe 的 section opener（3 个动画额度已用满；如要第二次空间 opener，只做 Morph 斜交不再加 Wipe）；最多 3 条大要点；状态 2 的重心是轴线和“下拉”，不要塞长段正文；页间始终 Morph。轴线是 2D 旋转的斜交，不是 3D camera；目标 PowerPoint 2019/365 验证，其他播放器给静态 PDF。详见 `references/spatial-motion.md`。
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: common-ppt-desigen-standard
-description: "PPT-first unified design system for slides, decks, posters and visual studies: YHMX paper/ink/print cartography + an Endfield-inspired Field Terminal direction, sharing one paper/ink/signal-yellow/steel-blue palette (#50798F / #6694AE) and one circle/dial/tick/orbit/triangle geometry grammar. Use for PPT/幻灯片 (first priority), 作品集, 海报, 数据页, 游戏/科技发布, 终末地风格, YHMX 风格, HUD/加载/切换, 图标系统, native 3D models in PowerPoint. Guided design is the default: interview the user before building, confirm a page-by-page storyboard, then produce. Morph-first hard rule: every slide of a delivered PPT must use PowerPoint Morph/平滑 and be designed as a name-stable, morph-compatible continuity chain. Steel-blue fields must be designed compositions (ghost type, cream arcs, grid/halftone, deep slices) and never flat solid fills. Taste-gated: a content-specific visual proposition, register-aware copy (user-requested jokes allowed), colour discipline (no soft-yellow + bright-steel co-signal, no yellow highlighter), composition variety, on-screen word budgets, real anchor roles (no tiny disc or line as fake continuity) and restrained object animation (Morph is the main motion). Includes two 8-page templates, a worked 8-page guided example with a four-anchor Morph chain, a verified flat-to-3D perspective Morph study (group 3D rotation, not Cube/Flip), Morph and native-GLB demos with all-slide Morph settings, an original 24-icon set, loading study, 3D reference, taste/continuity audit tools and a web companion starter. Study only: never bundle or copy game or YHMX artwork, logos, fonts, characters, UI or models; the supplied Endfield reference image is style reference only."
+description: "PPT-first unified design system for slides, decks, posters and visual studies: YHMX paper/ink/print cartography + an Endfield-inspired Field Terminal direction, sharing one paper/ink/signal-yellow/steel-blue palette (#50798F / #6694AE) and one circle/dial/tick/orbit/triangle geometry grammar. Use for PPT/幻灯片 (first priority), 作品集, 海报, 数据页, 游戏/科技发布, 终末地风格, YHMX 风格, HUD/加载/切换, 图标系统, native 3D models in PowerPoint. Guided design is the default: interview the user before building, confirm a page-by-page storyboard, then produce. Morph-first hard rule: every slide of a delivered PPT must use PowerPoint Morph/平滑 and be designed as a name-stable, morph-compatible continuity chain. Steel-blue fields must be designed compositions (ghost type, cream arcs, grid/halftone, deep slices) and never flat solid fills. Taste-gated: a content-specific visual proposition, register-aware copy (user-requested jokes allowed), colour discipline (no soft-yellow + bright-steel co-signal, no yellow highlighter), composition variety, on-screen word budgets, real anchor roles (no tiny disc or line as fake continuity) and restrained object animation (Morph is the main motion). Includes two 8-page templates, a worked 8-page guided example with a four-anchor Morph chain, a verified cross-axis spatial opener (x/y quadrants, section title tangent to x, main title parallel to y, bullets drop from x via three staggered Wipe-from-top effects after Morph), Morph and native-GLB demos with all-slide Morph settings, an original 24-icon set, loading study, 3D reference, taste/continuity audit tools and a web companion starter. Study only: never bundle or copy game or YHMX artwork, logos, fonts, characters, UI or models; the supplied Endfield reference image is style reference only."
 ---
 
 # Field Notes × Field Terminal — 统一设计系统（PPT 优先）
@@ -18,7 +18,7 @@ description: "PPT-first unified design system for slides, decks, posters and vis
 
 - **PPT / .pptx（默认）**：先选起点——A 用 `assets/slide-template.pptx`，B 用 `assets/slide-template-endfield.pptx`；需要参考“引导式设计 + 设计过的钢蓝场 + 全篇 Morph 连续链”的完整样例时看 `assets/guided-example.pptx` / `references/guided-example.md`。生成或修改前先加载本环境的 `office` skill，用 python-pptx，并逐页渲染检查。
 - **先做引导式设计**：任何新建或大改 PPT 的任务，都先读 `references/guided-design.md`，按其中 G0–G5 向用户提问、回执设计简报、确认方向与逐页故事板后再开工。用户明确说“直接做 / 不用问”时才可跳过确认，并要说明所用默认值。**每次还要读 `references/art-direction.md`**：在故事板前定下内容专属的**视觉命题**、语体与色彩模式；没有通过 taste gate 的 deck 不算完成。
-- **PPT 动效 / 3D / 空间感**：先读 `references/ppt-animation.md`、`references/spatial-motion.md` 与 `references/ppt-models.md`；用 `assets/slide-animation-demo.pptx`、`assets/slide-3d-model-demo.pptx`、`assets/slide-space-demo.pptx` 起步。两套演示和两套模板现已逐页设置 Morph；3D 演示含原生 GLB 与两视角 Morph；`slide-space-demo` 验证了「原生 group 3D Rotation + Morph」的平铺→透视空间转场（不是 Cube/Flip 页间转场）。
+- **PPT 动效 / 3D / 空间感**：先读 `references/ppt-animation.md`、`references/spatial-motion.md` 与 `references/ppt-models.md`；用 `assets/slide-animation-demo.pptx`、`assets/slide-3d-model-demo.pptx`、`assets/slide-space-demo.pptx` 起步。两套演示和两套模板现已逐页设置 Morph；3D 演示含原生 GLB 与两视角 Morph；`slide-space-demo` 验证了「x/y 十字骨架 + 象限标题 + 要点从 x 落下」的空间 opener（Morph 1.0s + 三条逐条 Wipe from top；不是 Cube/Flip 页间转场）。
 - **网页（可选伴页）**：只有用户明确要网页/交互原型时才做。读 `references/web-playbook.md`，用 `assets/yhmx-tokens.css` 与 `assets/starter-web.html`。网页的蓝色也统一为钢蓝。
 - **研究/依据**：A → `references/design-language.md`、`geometry-color.md`；B → `references/endfield-study.md`；3D → `references/ppt-models.md`、`three-d.md`；来源路径 → `references/source-index.md`。
 
@@ -53,8 +53,8 @@ description: "PPT-first unified design system for slides, decks, posters and vis
 10. **边界（硬）**：A 参考 YHMX；B 参考本机《明日方舟：终末地》的界面/加载/图标/切换研究；用户提供的 Endfield 主视觉仅作蓝色与平面语言参考。**不打包、不重绘、不冒充**任何游戏原图、Logo、角色、UI 截图、字体、模型、加载图；不打包 YHMX 的 CC BY-NC 成图/品牌；不暗示官方合作或授权。商用请使用自有或已授权素材。
 11. **去装饰**：不要为了“跳”而堆旋转、切角、叠加卡片、随机几何；每个圆/线/三角都要有功能或尺度作用（刻度=进度、椭圆=轨道、三角=指针、弧=加载）。B 方向的强海报感来自尺度、对比、留白与一个明确主角，而不是多色拼贴。
 12. **美术方向 / taste gate（硬）**：在 A/B/混合路线之外，先写一条**内容专属的视觉命题**（内容 → 图形机制），例如“时限研究 → 倒计时表盘 / 工时账本”，并在 ≥3 页真正变奏；不要把“纸点 + 黄条 + 大黑字 + 三栏 + 黑带 + 黑圆问号”当默认菜单。8 页里：等宽三栏 ≤1 页、满宽黑带 ≤1 条、巨型问号 ≤1 个；不要连续两页同一骨架；至少 1 页留白/静页。模板是语法不是菜单：封面可借，内页必须重新构图。详见 `references/art-direction.md` 与 `taste_audit.py`。
-13. **对象级动画默认关闭（硬）**：Morph 是唯一的页间转场；默认不加 fade/wipe 入场。确需时一页最多 1 个、全稿最多 3 个（`taste_audit.py` 默认按单页 ≤1、全稿 ≤3 报错）；禁止三栏逐列淡入、四段逐段淡入、每个图组自动 Wipe 的“点击式 PPT”节奏。动画只做一次必要的揭示，不承担信息层级。
-14. **空间感 / 透视转场（可选，已验证）**：要让一页像草图那样从平面进入 3D 透视，**把整块版面组合成一个原生 group `!!plane`，两页保持同名同结构；两页都设 3D camera（Perspective + FOV 约 45°）；平铺页旋转 0/0/0，透视页设 3D Rotation（demo：X −21° / Y 18° / Z −6°），再整组缩到约 0.90 并轻微后退；两页都 Morph，约 1.2s**。Morph 会补间 group 的 3D rotation（已用视频帧验证），不是 Cube/Flip 转场。只在 section opener / 换场用，8 页最多 1–2 次；透视页只留大标题、竖题、3 条主项，小字/右端注释删掉，保证最终静止帧清晰。做法、脚本、限制见 `references/spatial-motion.md` 与 `assets/slide-space-demo.pptx`；`!!plane` 可与 `!!field` 一起作为自定义锚点跑 `morph_continuity.py --anchors "!!field,!!plane"`。
+13. **对象级动画默认关闭（硬）**：Morph 是唯一的页间转场；默认不加 fade/wipe 入场。确需时一页最多 1 个、全稿最多 3 个（`taste_audit.py` 默认按单页 ≤1、全稿 ≤3 报错）；禁止三栏逐列淡入、四段逐段淡入、每个图组自动 Wipe 的“点击式 PPT”节奏。动画只做一次必要的揭示，不承担信息层级。**唯一例外**：`spatial-motion.md` 的 3 条要点“从 x 落下”——逐条 Wipe from top 是 3 个对象级动画（全稿额度已用满）；审计用 `taste_audit.py --max-slide-animations 3`，其余页仍 0，整份 deck 最多 1 次这种三连 Wipe。
+14. **空间感：十字骨架 + 要点从 x 落下（已验证）**：极简页用一条横结构线 x、一条竖结构线 y，交点在左下；**节标题在 Q1、下缘与 x 相切；主标题在 Q3、竖排并平行 y**。要做出“要点从 x 下拉”的动效：状态 1 不放要点；状态 2 让轴线斜交（demo x −5°、y −12°），交点/标题移动，页间 **Morph 1.0s**；要点只存在于状态 2，**三条分别加 Wipe from top（After Previous，各 0.42s，01→02→03 依次）**，从 x 下方真正擦出。**不要用 group Wipe**（PowerPoint 365 会把组 Wipe 渲成软淡入，不像下拉）；逐条 Wipe 才是清晰的顶部擦除。页间仍是 Morph，不用 Cube/Flip；轴线用 **2D 旋转**（不是整页 3D 透视），文字保持清晰。整份 deck 最多 1 次带三连 Wipe 的 opener（3 个动画额度已用满），最多 3 条大要点；详见 `references/spatial-motion.md` 与 `assets/slide-space-demo.pptx`。连续锚点：`!!x` / `!!y` / `!!section` / `!!main` / `!!origin`；`bullet_1..3` 是状态 2 的入场对象，不算连续锚点。
 
 ### 配色模式与取舍
 
@@ -82,7 +82,7 @@ description: "PPT-first unified design system for slides, decks, posters and vis
 | `assets/steel-bg-bauhaus.jpg` | 通用钢蓝背景选项（包豪斯/平直几何：网格、奶油弧、深蓝块面；无文字/无模型），用于严肃版面或钢蓝场封面。 |
 | `assets/mode-examples.pptx` / `mode-examples-preview.png` | 6 页模式例图与指南：钢蓝场 / 亮钢替代 / 纸白软黄 / 软黄场 / 配色取舍 / 标题规则。 |
 | `assets/guided-example.pptx` / `guided-example-preview.png` | **8 页引导式示例**：G1–G3 提问/简报、原生分层设计的钢蓝场（第 3 页）、图标、软黄换场、3D、边界、收尾；每页都有 `!!field` / `!!title` / `!!disc` / `!!orbit` 连续对象，全页 Morph。 |
-| `assets/slide-space-demo.pptx` / `slide-space-demo-preview.png` / `slide-space-demo.gif` | **2 页空间感演示**：同一原生 group `!!plane`，平铺 → 3D 透视；两页 Morph 1.2s；GIF 展示动画，PNG 展示平铺/中间帧/透视三态。 |
+| `assets/slide-space-demo.pptx` / `slide-space-demo-preview.png` / `slide-space-demo.gif` | **2 页空间感 opener**：x/y 十字骨架、Q1 节标题切 x、Q3 主标题平行 y；状态 2 轴线斜交 + 3 条逐条 Wipe from top（3×0.42s）把要点从 x 下拉；Morph 1.0s；PNG 四态、GIF 动画。 |
 | `assets/endfield-model.png`、`field-terminal.glb` | 原创 3D 模型的透明静帧与原生 GLB（2.4 MB）。 |
 | `assets/yhmx-tokens.css`、`starter-web.html`、`fonts/`、`textures/` | 网页伴页与 OFL 字体；蓝色 token 已改为钢蓝。 |
 | `references/endfield-study.md` | B 研究方向：加载/切换/图标/颜色/字体/模板映射/边界；含参考图与钢蓝说明。 |
@@ -91,12 +91,12 @@ description: "PPT-first unified design system for slides, decks, posters and vis
 | `references/deck-playbook.md` | PPT 规格、A 版式、B 入口、python-pptx、交付检查。 |
 | `references/guided-example.md` | 引导式设计的完整示例：G1 四个问题与回答、设计简报、方向、逐页故事板、Morph 接力与检查记录。 |
 | `references/art-direction.md` | **味道检查**：视觉命题、色彩纪律、反模板构图、上屏预算、语体、锚点角色、动画克制与交付 taste gate；含 7 页反例拆解。 |
-| `references/spatial-motion.md` | **空间感/透视转场**：group 3D Rotation + Morph 的原理、已验证参数、复现步骤、限制与调试手册。 |
+| `references/spatial-motion.md` | **空间感 opener**：x/y 十字骨架、象限排版、Morph 斜交 + Wipe from top；已验证参数、复现脚本、限制与调试手册（含参考 test.pptx 的取舍）。 |
 | `references/guided-design.md` | 引导式设计：G0–G5 流程、首轮问题库、设计简报、逐页故事板与 Morph 接力、回访话术。 |
 | `assets/tools/morph_transition.py` | 逐页写入 / 检查 PowerPoint 平滑（Morph）切换的脚本；支持 `--apply` 与 `--check`。 |
 | `assets/tools/morph_continuity.py` | 检查 `!!` 锚点是否“演同一个角色”：全页存在、同类型、`!!disc` 面积/比例、`!!orbit` 不是线、`!!field` 满版；防止用名字凑检查。 |
 | `assets/tools/taste_audit.py` | 检查软黄+亮钢共信号、对象级 fade/wipe 数量、单段文字过长与上屏密度；输出逐页统计。 |
-| `assets/tools/build_space_demo.py` / `finish_space_demo.ps1` | 生成/完成 2 页空间感演示：group `!!plane`、两页 3D camera 与 Morph 1.2s。 |
+| `assets/tools/build_space_demo.py` / `finish_space_demo.ps1` | 生成/完成 2 页空间感 opener：x/y 矩形轴、象限标题、Morph 1.0s、三条逐条 Wipe from top（0.42s each）。 |
 | `references/web-playbook.md` | 网页伴页：token、骨架、组件、动效、无障碍。 |
 | `references/three-d.md` | YHMX 3D/着色器研究；白模与材质方法。 |
 | `references/source-index.md` | YHMX 与 Endfield 本地研究路径/索引。 |
@@ -109,7 +109,7 @@ description: "PPT-first unified design system for slides, decks, posters and vis
 2. **故事板 + 平滑连续性规划（G3）**：用 8 页骨架（A 见 `deck-playbook.md`，B 见 `endfield-study.md`）或用户页数起草逐页表，逐行写明**上屏文字（≤字数预算）／页面任务／主视觉机制／Morph 接力（锚点角色 → 变化）**。给用户确认后再动手；确认后的表就是制作与检查的契约。
 3. **搭骨架与套系统**：先定场色（纸/墨/黄/钢蓝）、网格与字体层级；再套图标、刻度/圆/轨道/三角与页眉页脚。A/B 共用一套系统；B 的钢蓝场必须设计（预置设计底或原生分层），不是纯色；不把参考图的官方角色/Logo 放进任何交付物。需要动效或 3D 时先读 `ppt-animation.md` / `ppt-models.md`。可对照 `references/guided-example.md` 与 `assets/guided-example.pptx` 的完整做法。
 4. **按 Morph 兼容方式制作**：先做静态页；所有跨页连续对象都用原生形状/文本/图表并稳定命名（必要时 `!!` 前缀），分组移动，位图只做稳定锚点或淡入；每页都写入平滑切换。python-pptx 无动画 API，使用 `assets/tools/morph_transition.py` 的已验扩展 XML，或在 PowerPoint 中逐页设置。**锚点演同一个角色**：`!!disc` 始终是主要圆盘，不能缩成小章；`!!orbit` 是椭圆不是分隔线；`!!title` 是真正主标题；锚点不能缺失。对象级 fade/wipe 默认不加（见规则 13）。
-   需要“平铺纸面 → 透视空间”的 section 转场时，按 `references/spatial-motion.md`：整块版面一个 `!!plane` group，两页 3D camera，Morph 1.2s；不要把整页内容都放进会透视的纸面——只给章节页/换场页。
+   需要“十字骨架 + 要点从 x 落下”的 section opener 时，按 `references/spatial-motion.md`：x/y 用细矩形轴，标题放 Q1/Q3 且满足相切/平行；状态 2 轴线斜交（x −5°/y −12°），页间 Morph 1.0s，三条要点分别做 Wipe from top（After Previous，0.42s each）；不要用 group Wipe（会变淡入），不要去做整页 3D 倾斜。
 5. **检查与渲染**：加载 `office` skill；逐页渲染 1600×900；检查溢出、重叠、断行、对比度、字体替换。运行三条检查：`morph_transition.py --check`（每页 Morph）、`morph_continuity.py --check --anchors "!!field,!!title,!!disc,!!orbit"`（锚点语义）、`taste_audit.py --check`（双信号/动画/长段落）；再人工过 `art-direction.md` 第 8 节 taste gate。在目标 PowerPoint 逐页放映检查配对过渡，并准备静态 PDF 回退。
 6. **交付与回访（G5）**：说明视觉命题与语体、选了 A/B、所用模板/资产、钢蓝与信号黄的角色、Morph 连续链与目标版本、回退与原创声明；最后问一次具体修改意见。不要声称未验证的兼容性。
 
@@ -121,7 +121,7 @@ description: "PPT-first unified design system for slides, decks, posters and vis
 - **配色**：纸白为默认；信号黄只做小动作/读数；6 页以上至少一个设计过的钢蓝场或结构面板（除非用户明确纯纸面）；亮钢 `#79AAC3` 不与软黄同页当信号；不用亮钴蓝/霓虹多色。
 - **字体**：PPT 用 Arial Black / Consolas / 微软雅黑；网页用 `assets/fonts/` 的 Anybody / FieldSC / Martian Mono（或系统回退）；不打包游戏字体。
 - **动效**：**每页强制平滑（Morph，默认 0.7s，按对象）**；先满足静态可读，再让同名原生对象接力。**对象级 fade/wipe 默认 0 个**；确需时一页 ≤1、全稿 ≤3，不能逐列/逐段淡入或做点击式 PPT。原生 3D 单物体用同名两视角 + 每页 Morph；复杂运动可预渲染视频，但页间仍是 Morph。不依赖自由拖拽。
-- **空间感**：非默认，不必每页用；当合适时用 1 个 section opener：平铺 `!!plane` → 3D 透视（`Perspective + FOV≈45°`，X/Y/Z 约 −21/18/−6°，组缩 0.90，Morph 1.2s），详见 `spatial-motion.md`。不要用 Cube/Flip/Rotate 页间转场替代 Morph；透视页只留大字与 3 条主项。
+- **空间感**：非默认，不必每页用；当合适时用 1 个 section opener：十字骨架、Q1 节标题切 x、Q3 主标题平行 y；状态 2 轴线斜交（x ≈ −5° / y ≈ −12°），Morph 1.0s；三条要点分别 Wipe from top（0.42s each，共 3 个对象动画），详见 `spatial-motion.md`。不要用 Cube/Flip/Rotate 页间转场替代 Morph；最多 3 条大要点；全稿只用 1 次三连 Wipe。
 - **图片/3D**：没有用户素材时用本 skill 的原创资产或明确标注的原创示意；不伪造截图/数据；不复制参考图中的角色、Logo 或官方图形。
 - **B 的钢蓝背景**：作为选项保存（`steel-bg-*.jpg`，本身已是设计场）；用于图标/样本等系统页或严肃封面，不要每页都铺；**大面积钢蓝必须设计，不是纯色平涂**——预置设计底或原生分层（幽灵字 + 奶油弧 + 网格/半调 + 深蓝切片/叠层），详见 `assets/guided-example.pptx` 第 3 页。确保标题、正文和数字清晰。与纸黄版本二选一为主，不要在大黄场旁并置大钢蓝场。
 
@@ -138,4 +138,4 @@ description: "PPT-first unified design system for slides, decks, posters and vis
 - 不在同一页把亮钢 `#79AAC3` 和软黄 `#E9DD3E` 同时当信号；不用黄色荧光笔式文字高亮；不用等宽三栏 + 顶部黄条 + 满宽黑带当作每页默认骨架。
 - 不用假的 `!!` 锚点凑连续性（小章 `!!disc`、横线 `!!orbit`、末页缺失、比 `!!title` 更大的无名 hero）；不要给三栏逐列 fade、给每段自动 Wipe。
 - 课堂 / 答辩 / 正式汇报在用户没有要求整活时，不用 `？！` 连用、网络热词、空泛巨型问号或 clickbait 句式；用户明确要整活/玩梗时尊重用户选择。
-- 不用 Cube / Flip / Rotate / 3D 旋转等页间转场替代 Morph；空间感只用 `!!plane` group 的 3D Rotation + Morph。不把整段正文、小字脚注、视频或 3D 模型塞进 3D 旋转的 group。
+- 不用 Cube / Flip / Rotate 等页间转场替代 Morph；空间感按 `spatial-motion.md` 的十字骨架 + Morph 斜交 + 三条逐条 Wipe from top，不要用 group Wipe，也不要做整页 3D 倾斜（除非用户明确要求）。不要为了“空间感”把整段正文/小字脚注塞进 Q4；要点最多 3 条。

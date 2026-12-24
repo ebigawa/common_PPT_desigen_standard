@@ -258,7 +258,7 @@
   ```
   默认写入 `p159:morph option="byObject"`、`p14:dur="700"` 及旧版 fade 回退，放在 `p:clrMapOvr` 之后；重复运行不会叠加。在生成脚本中可在 `prs.save()` 前调用 `apply_morph_all(prs)`。也可在 PowerPoint 里逐页设置，或 PowerPoint COM 对**所有页**循环设 `SlideShowTransition.EntryEffect = 3954`。
 - **模板与演示**：`slide-template.pptx`、`slide-template-endfield.pptx`、`slide-3d-model-demo.pptx`、`slide-animation-demo.pptx`、`mode-examples.pptx`、`guided-example.pptx`、`slide-space-demo.pptx` 及 3D base 已逐页写入 Morph。它们是版式种子；替换真实内容后仍要重新设计并命名接力对象，不能只保留切换设置就把整页图片换掉。
-- **空间感 / 透视**：需要“平铺章节页 → 3D 透视平面”时，用 `spatial-motion.md` 的 `!!plane` group 方案（两页都设 3D camera，Morph 1.2s）；不要用 Cube/Flip 转场。空间感只做 1–2 个 section moment，透视页删掉右端小字，只保留大字与 3 条主项。
+- **空间感 / 十字骨架**：需要“x/y 十字线 + 象限标题 + 要点从 x 落下”时，用 `spatial-motion.md`：Q1 节标题下缘切 x、Q3 主标题平行 y；状态 2 轴线斜交（x≈−5°、y≈−12°），Morph 1.0s；三条要点分别 Wipe from top（After Previous，0.42s each）从 x 下拉；不要 group Wipe，也不要用 Cube/Flip 或整页 3D 倾斜。整份 deck 只用 1 次这种三连 Wipe opener（3 个动画额度已满），最多 3 条大要点。
 - **目标版本**：PowerPoint 2019/365（Windows/macOS）或 Microsoft 365。WPS、Keynote、Google Slides、旧版可能回退淡出或丢失部分效果；给静态 PDF 并说明“平滑需在支持的 PowerPoint 中播放”。不要宣称未实测的版本。
 - **渲染工具 ≠ 动画验证**：LibreOffice 导出的 PNG/PDF 只能确认静态版式；还需在目标 PowerPoint 放映观察实际补间。
 - **完全像网页**：仅当必须时用 H.264 MP4（单击播放）、GIF/APNG 小范围或网页伴页；页间仍保持平滑，不用宏模拟 hover。

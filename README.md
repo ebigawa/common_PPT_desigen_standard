@@ -16,7 +16,7 @@ A working design system and a guided workflow for building PowerPoint decks that
 - **Steel-blue fields are designed, not flat.** Large steel fields layer field colour, ghost typography, cream orbital arcs / stars, grid / halftone and deep-blue slices. Prebuilt fields live in `assets/steel-bg-*.jpg`; the native layered recipe is demonstrated in `assets/guided-example.pptx` page 3.
 - **Taste is a gate, not a suggestion.** `references/art-direction.md` defines the content-specific visual proposition, register, colour discipline (no soft yellow + bright steel co-signal), composition variety, on-screen word budget, and anti-template rules. `assets/tools/taste_audit.py` and `morph_continuity.py` catch the hard failures; the agent must still look at the rendered pages.
 - **A shared paper / ink / soft-yellow / steel-blue system.** Includes two 8-page templates, a 6-page colour-mode review, an 8-page guided example, a native-GLB + Morph demo, a 6-slide icon system, loading screens and transition frames, plus a web companion starter.
-- **Spatial perspective without leaving Morph.** `assets/slide-space-demo.pptx` shows a flat section sheet tilting into 3D perspective through `Morph + group 3D Rotation` (same `!!plane` group, camera on both states, 1.2 s). See `references/spatial-motion.md` for verified parameters, a GIF and limitations — no Cube/Flip page transitions.
+- **Cross-axis spatial opener, still Morph-first.** `assets/slide-space-demo.pptx` shows a minimal x/y cross at lower-left: the Q1 title sits on x, the Q3 main title runs parallel to y; state 2 splays the axes and three staggered `Wipe from top` effects pull the bullets down from x. See `references/spatial-motion.md` for verified angles, GIF and limitations — no Cube/Flip page transitions, no whole-page 3D tilt.
 - **Study only, no borrowed artwork.** No game assets, characters, logos or the supplied reference image are distributed. All steel fields, icons, loading screens and the 3D model are original. See `NOTICE.md` and `references/source-index.md`.
 
 ## Quick start
@@ -46,7 +46,7 @@ python assets/tools/taste_audit.py --check assets/<your-deck>.pptx
 | `assets/slide-template-endfield.pptx` | 8-page B · Field Terminal template. |
 | `assets/slide-3d-model-demo.pptx` | 3-page native GLB + two-view Morph demo with fallback notes. |
 | `assets/slide-animation-demo.pptx` | 3-page named-object Morph demo. |
-| `assets/slide-space-demo.pptx` | 2-page spatial study: flat section sheet → tilted 3D perspective via the same `!!plane` group; both slides Morph 1.2 s. |
+| `assets/slide-space-demo.pptx` | 2-page cross-axis spatial opener: Q1 title tangent to x, Q3 main title parallel to y; state 2 splays the axes and reveals bullets downward from x (Morph 1.0 s + three staggered Wipe-from-top effects). |
 | `references/guided-example.md` | Full sample Q&A, brief, eight-row storyboard, Morph relay table and delivery checks. |
 
 ## Repository map
@@ -61,7 +61,7 @@ assets/                  templates, worked examples, previews, icons, background
 
 New in this revision: `references/art-direction.md`, `assets/tools/morph_continuity.py`, and `assets/tools/taste_audit.py`. They turn the “mechanical pass but wrong flavour” gap into explicit gates: a visual proposition, real anchor roles, colour/animation discipline, composition variety and on-screen text budgets.
 
-Spatial update: `references/spatial-motion.md`, `assets/slide-space-demo.pptx`, `assets/slide-space-demo.gif`, and `assets/tools/build_space_demo.py` + `finish_space_demo.ps1` document and reproduce the flat → 3D perspective Morph study.
+Spatial update: `references/spatial-motion.md`, `assets/slide-space-demo.pptx`, `assets/slide-space-demo.gif`, and `assets/tools/build_space_demo.py` + `finish_space_demo.ps1` document and reproduce the cross-axis quadrant opener and the bullets dropping from x.
 
 ## Rebuild / verify
 
